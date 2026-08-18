@@ -1,47 +1,89 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# QR Code Generator & Scanner
 
-## Available Scripts
+A simple Next.js web app for **generating, downloading, and scanning QR codes** directly in the browser.
 
-- Author: Sachin Bagaria
+## Tech Stack
+
+* Next.js 14
+* React 18
+* TypeScript
+* Tailwind CSS
+* qrcode.react
+* html5-qrcode
+* html-to-image
+
+## Project Structure
+
+```text
+app/
+├── page.tsx
+├── globals.css
+├── generator/
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── style.css
+└── scanner/
+    ├── page.tsx
+    └── layout.tsx
+
+public/
+└── assets/
+    └── images/
+
+next.config.mjs
+tailwind.config.ts
+package.json
+```
+
+## Features
+
+* Generate QR codes from text or URLs
+* Download generated QR codes as PNG
+* Scan QR codes using the device camera
+* Copy scanned results to the clipboard
+* Responsive UI with Tailwind CSS
 
 ## Getting Started
 
-First, run the development server:
+### Install
+
+```bash
+git clone <YOUR_GIT_URL>
+cd <PROJECT_NAME>
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run build
+npm run start
+```
 
-## Available Scripts
+### Lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- dev: Start the development server.
-- build: Build the production-ready application.
-- start: Start the production server.
-- lint: Run ESLint for code linting.
+## Routes
 
+| Route        | Description                    |
+| ------------ | ------------------------------ |
+| `/`          | Home page                      |
+| `/generator` | Generate and download QR codes |
+| `/scanner`   | Scan QR codes using the camera |
 
-## Technologies Used
+## Environment Variables
 
-- Next.js: React framework for building server-rendered applications.
-- HTML5-QRCode: Library for generating QR codes.
-- qrcode.react: React component for rendering QR codes.
-- React-QR-Reader: React component for reading QR codes.
-- Tailwind CSS: Utility-first CSS framework for styling.
+No environment variables are required for the core functionality.
 
-## Contributing
-
-Contributions are welcome! Feel free to submit bug fixes, feature requests, or improvements. 
+> Camera access requires browser permission and may require HTTPS in production.
